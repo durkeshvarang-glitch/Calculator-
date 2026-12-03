@@ -1,0 +1,244 @@
+/* UNIVERSAL SETTINGS */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* BODY SETTINGS */
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #171719;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    overscroll-behavior: none;
+}
+
+body {
+    height: 100dvh;
+    width: 100vw;
+    position: fixed;
+    inset: 0;
+}
+
+/* PORTRAIT CALCULATOR */
+
+.calculator {
+    width: 100%;
+    height: 100%;
+    max-width: 450px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+    gap: 8px;
+}
+
+/* MAIN DISPLAY */
+
+#display {
+    width: 100%;
+    height: 22%;
+    min-height: 0;
+    flex: 0 0 22%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 12px 15px;
+    gap: 4px;
+    overflow: hidden;
+}
+
+#expression {
+    width: 100%;
+    min-height: 0;
+    text-align: right;
+    font-size: clamp(22px, 5vw, 38px);
+    font-weight: 400;
+    color: #ffffff;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+#result {
+    width: 100%;
+    min-height: 0;
+    text-align: right;
+    font-size: clamp(38px, 9vw, 58px);
+    font-weight: 700;
+    color: #ffffff;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* PORTRAIT BUTTON GRID */
+
+#buttons {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+}
+
+/* COMMON BUTTON STYLE */
+
+button {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    border: 1px solid #45464a;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #414246, #242528);
+    color: #ffffff;
+    font-size: clamp(20px, 6vw, 30px);
+    font-weight: 500;
+    box-shadow: 0 3px 6px #080808;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+button:active {
+    transform: scale(0.96);
+    filter: brightness(1.2);
+}
+
+/* SPECIAL BUTTONS */
+
+.special {
+    font-weight: bold;
+}
+
+/* GST BUTTONS */
+
+.gst-btn {
+    background: #287fb8;
+    border-radius: 50%;
+    font-size: clamp(14px, 4vw, 23px);
+    font-weight: bold;
+}
+
+/* EQUAL BUTTON */
+
+#equals {
+    background: #ff9f36;
+    border-radius: 50%;
+    font-size: 36px;
+    font-weight: bold;
+}
+
+/* PORTRAIT NUMBER AND OPERATOR TEXT */
+
+#buttons button:not(.gst-btn):not(#equals) {
+    font-size: clamp(24px, 7vw, 30px);
+    font-weight: 700;
+}
+
+/* SCIENTIFIC CALCULATOR HIDDEN IN PORTRAIT */
+
+#scientific-calculator {
+    display: none;
+}
+
+/* LANDSCAPE MODE */
+
+@media screen and (orientation: landscape) {
+
+    /* Hide Normal Calculator */
+
+    .calculator {
+        display: none;
+    }
+
+    /* Show Scientific Calculator */
+
+    #scientific-calculator {
+        width: 100%;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        padding: 8px 12px;
+        gap: 8px;
+        overflow: hidden;
+    }
+
+    /* SCIENTIFIC DISPLAY */
+
+    #sci-display {
+        width: 100%;
+        height: 28%;
+        flex: 0 0 28%;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: flex-end;
+        padding: 5px 18px 10px;
+        gap: 2px;
+        overflow: hidden;
+    }
+
+    #sci-expression {
+        width: 100%;
+        min-height: 0;
+        text-align: right;
+        font-size: clamp(18px, 3vw, 26px);
+        line-height: 1.4;
+        font-weight: 400;
+        color: #ffffff;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    #sci-result {
+        width: 100%;
+        min-height: 0;
+        text-align: right;
+        font-size: clamp(30px, 4.5vw, 44px);
+        line-height: 1.3;
+        font-weight: 700;
+        color: #ffffff;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    /* SCIENTIFIC BUTTON GRID */
+
+    #sci-buttons {
+        flex: 1 1 0;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        grid-template-rows: repeat(5, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    /* SCIENTIFIC BUTTON STYLE */
+
+    #sci-buttons button {
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        min-height: 0;
+        border-radius: 35px;
+        font-size: clamp(18px, 2.8vw, 28px);
+        font-weight: 600;
+        background: linear-gradient(145deg, #414246, #242528);
+    }
+
+    /* SCIENTIFIC EQUAL BUTTON */
+
+    #sci-buttons button:last-child {
+        background: #ff9f36;
+    }
+
+}
